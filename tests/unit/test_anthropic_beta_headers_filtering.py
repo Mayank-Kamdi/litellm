@@ -791,3 +791,11 @@ def test_each_row_forwards_exactly_its_verified_preserved_thinking_cells(bundled
         headers={"anthropic-beta": ",".join(PRESERVED_THINKING_BETAS)}, provider=provider
     )
     assert sorted(result["anthropic-beta"].split(",")) == sorted(forwarded), (provider, result)
+
+
+def test_azure_ai_per_turn_control_beta_header(bundled_config: None) -> None:
+    result = filter_and_transform_beta_headers(
+        beta_headers=["per-turn-control-2026-07-01"],
+        provider="azure_ai",
+    )
+    assert result == ["per-turn-control-2026-07-01"]
